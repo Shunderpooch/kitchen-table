@@ -242,7 +242,7 @@ export default function ReviewPage() {
         <div className="mb-8 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <h1 className="text-2xl font-semibold text-zinc-100">
-              Review & Reflect
+              Reports
             </h1>
             <p className="max-w-3xl text-zinc-400">
               BI-style spending analysis driven by expense date, with broad trend context first and deeper category or subtype detail only when you ask for it.

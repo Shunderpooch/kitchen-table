@@ -231,7 +231,7 @@ function SpendingOverviewCard({
           href="/review"
           className="text-sm text-violet-400 transition-colors hover:text-violet-300"
         >
-          Open Review & Reflect
+          Reports
         </Link>
       </div>
 
@@ -352,7 +352,7 @@ function SettlementOverviewCard({
             href="/review"
             className="mt-5 inline-flex text-sm text-violet-400 transition-colors hover:text-violet-300"
           >
-            Open payment log in Review & Reflect
+            Payment log
           </Link>
         </>
       )}
