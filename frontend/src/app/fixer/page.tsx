@@ -47,9 +47,9 @@ type ExpenseFormState = {
 };
 
 const inputClassName =
-  "w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none";
+  "w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none";
 const checkboxClassName =
-  "h-4 w-4 rounded border border-zinc-600 bg-zinc-950 text-violet-500 transition-colors focus:ring-2 focus:ring-violet-500/40 focus:ring-offset-0 focus:ring-offset-zinc-950";
+  "h-4 w-4 rounded border border-zinc-600 bg-zinc-950 accent-blue-500 transition-colors focus:ring-2 focus:ring-blue-500/40 focus:ring-offset-0 focus:ring-offset-zinc-950";
 
 function toFormState(expense: ExpenseDetail): ExpenseFormState {
   return {
@@ -400,7 +400,7 @@ function ExpenseFixerRow({
     <div
       className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
         isExpanded
-          ? "border-violet-500/50 bg-zinc-900/70 shadow-[0_0_0_1px_rgba(139,92,246,0.15)]"
+          ? "border-blue-500/50 bg-zinc-900/70"
           : "border-zinc-800 bg-zinc-900/50"
       }`}
     >
@@ -590,7 +590,7 @@ function ExpenseFixerRow({
                                         },
                                     )
                                   }
-                                  className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-left text-xs text-zinc-200 transition-colors hover:border-violet-500 hover:text-white"
+                                  className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-left text-xs text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
                                 >
                                   {suggestion.merchant} ({suggestion.count} uses ·{" "}
                                   {Math.round(suggestion.score * 100)}%)
@@ -692,7 +692,7 @@ function ExpenseFixerRow({
                                 setIsAddingSubtype((current) => !current);
                                 setSubtypeError(null);
                               }}
-                              className="text-violet-400 transition-colors hover:text-violet-300"
+                              className="text-blue-400 transition-colors hover:text-blue-300"
                             >
                               {isAddingSubtype ? "Cancel new subtype" : "+ New subtype"}
                             </button>
@@ -745,7 +745,7 @@ function ExpenseFixerRow({
                                     setSubtypeError("Could not create subtype.");
                                   }
                                 }}
-                                className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-zinc-100 transition-colors hover:bg-violet-500/20 disabled:opacity-50"
+                                className="rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-zinc-100 transition-colors hover:bg-zinc-700 disabled:opacity-50"
                               >
                                 {createSubtypeMutation.isPending ? "Creating..." : "Create"}
                               </button>
@@ -895,7 +895,7 @@ function ExpenseFixerRow({
                         subtypeId: form.subtypeId ? Number(form.subtypeId) : null,
                       });
                     }}
-                    className="rounded-lg bg-violet-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+                    className="rounded-lg bg-zinc-100 px-5 py-2.5 font-medium text-zinc-950 transition-colors hover:bg-white disabled:opacity-50"
                   >
                     {updateExpenseMutation.isPending ? "Saving..." : "Save fixes"}
                   </button>
