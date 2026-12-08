@@ -34,14 +34,14 @@ type TagData = RouterOutputs["expenses"]["getTagInsights"];
 type RecentExpense = ReviewData["recentExpenses"][number];
 
 const chartPalette = [
-  "#8b5cf6",
-  "#14b8a6",
-  "#f59e0b",
-  "#ec4899",
-  "#3b82f6",
-  "#22c55e",
-  "#f97316",
-  "#a855f7",
+  "#3987e5",
+  "#d95926",
+  "#199e70",
+  "#c98500",
+  "#d55181",
+  "#008300",
+  "#9085e9",
+  "#e66767",
 ];
 
 const expenseColumnHelper = createColumnHelper<RecentExpense>();
@@ -255,7 +255,7 @@ export default function ReviewPage() {
                   onClick={() => applyRange(range)}
                   className={`rounded-full border px-4 py-2 text-sm transition-colors ${
                     timeRange === range
-                      ? "border-violet-500 bg-violet-500/10 text-zinc-100"
+                      ? "border-blue-500 bg-zinc-800 text-zinc-100"
                       : "border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-zinc-500 hover:text-zinc-100"
                   }`}
                 >
@@ -273,7 +273,7 @@ export default function ReviewPage() {
                     setStartDate(event.target.value);
                     setTimeRange("all");
                   }}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                 />
               </label>
               <label className="text-sm text-zinc-400">
@@ -285,7 +285,7 @@ export default function ReviewPage() {
                     setEndDate(event.target.value);
                     setTimeRange("all");
                   }}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                 />
               </label>
             </div>
@@ -316,7 +316,7 @@ export default function ReviewPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`rounded-2xl border px-4 py-3 text-left transition-colors ${
                 activeTab === tab.id
-                  ? "border-violet-500 bg-violet-500/10 text-zinc-100"
+                  ? "border-blue-500 bg-zinc-800 text-zinc-100"
                   : "border-zinc-800 bg-zinc-900/50 text-zinc-400 hover:border-zinc-600 hover:text-zinc-100"
               }`}
             >
@@ -338,7 +338,7 @@ export default function ReviewPage() {
                 onChange={(event) =>
                   setGroupBy(event.target.value as "auto" | "day" | "week" | "month")
                 }
-                className="min-w-40 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="min-w-40 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-blue-500 focus:outline-none"
               >
                 <option value="auto">Auto grouping</option>
                 <option value="day">Group by day</option>
@@ -348,7 +348,7 @@ export default function ReviewPage() {
               <select
                 value={pendingCategory}
                 onChange={(event) => setPendingCategory(event.target.value)}
-                className="min-w-56 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="min-w-56 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-blue-500 focus:outline-none"
               >
                 <option value="">Add a category filter...</option>
                 {(data?.availableCategories ?? [])
@@ -363,7 +363,7 @@ export default function ReviewPage() {
                 type="button"
                 onClick={addCategoryFilter}
                 disabled={!pendingCategory}
-                className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-sm text-zinc-100 transition-colors hover:bg-violet-500/20 disabled:opacity-40"
+                className="rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-sm text-zinc-100 transition-colors hover:bg-zinc-700 disabled:opacity-40"
               >
                 Add filter
               </button>
@@ -607,12 +607,6 @@ function TrendPanel({
         <div className="h-80 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={trend} margin={{ top: 16, right: 20, left: 0, bottom: 8 }}>
-              <defs>
-                <linearGradient id="totalSpendFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.45} />
-                  <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0.03} />
-                </linearGradient>
-              </defs>
               <CartesianGrid stroke="#27272a" strokeDasharray="3 3" />
               <XAxis dataKey="label" stroke="#71717a" tickLine={false} axisLine={false} />
               <YAxis
@@ -639,15 +633,15 @@ function TrendPanel({
               <Area
                 type="monotone"
                 dataKey="total"
-                stroke="#8b5cf6"
-                fill="url(#totalSpendFill)"
-                strokeWidth={2.5}
+                stroke="#d4d4d8"
+                fill="transparent"
+                strokeWidth={2}
                 name="total"
               />
               <Area
                 type="monotone"
                 dataKey="memberA"
-                stroke="#14b8a6"
+                stroke="#3987e5"
                 fill="transparent"
                 strokeWidth={2}
                 name={MEMBER_A}
@@ -655,7 +649,7 @@ function TrendPanel({
               <Area
                 type="monotone"
                 dataKey="memberB"
-                stroke="#ec4899"
+                stroke="#d95926"
                 fill="transparent"
                 strokeWidth={2}
                 name={MEMBER_B}
@@ -748,7 +742,7 @@ function BreakdownPanel({
                 />
                 <Bar
                   dataKey="amount"
-                  radius={[0, 8, 8, 0]}
+                  radius={[0, 4, 4, 0]}
                   onClick={(entry: { name?: string }) => {
                     if (!isSubtypeView && typeof entry.name === "string") {
                       onFocusCategory(entry.name);
@@ -776,7 +770,7 @@ function BreakdownPanel({
                 className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition-colors ${
                   isSubtypeView
                     ? "border-zinc-800 bg-zinc-950/60"
-                    : "border-zinc-800 bg-zinc-950/60 hover:border-violet-500/60"
+                    : "border-zinc-800 bg-zinc-950/60 hover:border-zinc-600"
                 }`}
               >
                 <div className="flex items-center gap-3">
@@ -852,8 +846,8 @@ function SharePanel({
                 ]}
               />
               <Legend />
-              <Bar dataKey="memberA" name={MEMBER_A} stackId="share" fill="#8b5cf6" radius={[0, 0, 0, 0]} />
-              <Bar dataKey="memberB" name={MEMBER_B} stackId="share" fill="#ec4899" radius={[0, 8, 8, 0]} />
+              <Bar dataKey="memberA" name={MEMBER_A} stackId="share" fill="#3987e5" radius={[0, 0, 0, 0]} />
+              <Bar dataKey="memberB" name={MEMBER_B} stackId="share" fill="#d95926" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -932,7 +926,7 @@ function WorkTabContent({
         </div>
         <a
           href={workExportHref}
-          className="inline-flex items-center justify-center rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-sm text-zinc-100 transition-colors hover:bg-violet-500/20"
+          className="inline-flex items-center justify-center rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-sm text-zinc-100 transition-colors hover:bg-zinc-700"
         >
           Export work expenses
         </a>
@@ -1011,7 +1005,7 @@ function TagsTabContent({
             <select
               value={selectedTag}
               onChange={(event) => onSelectTag(event.target.value)}
-              className="min-w-56 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-violet-500 focus:outline-none"
+              className="min-w-56 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 focus:border-blue-500 focus:outline-none"
             >
               <option value="">All tags</option>
               {data.availableTags.map((row) => (
@@ -1131,7 +1125,7 @@ function SimpleRankPanel({
                   itemStyle={{ color: "#f4f4f5" }}
                   formatter={(value) => formatMoneyPrecise(Number(value ?? 0))}
                 />
-                <Bar dataKey="amount" radius={[0, 8, 8, 0]}>
+                <Bar dataKey="amount" radius={[0, 4, 4, 0]}>
                   {chartData.map((entry) => (
                     <Cell key={entry.name} fill={entry.fill} />
                   ))}
@@ -1326,7 +1320,7 @@ function SettlementPanel({
                 type="date"
                 value={paymentDate}
                 onChange={(event) => onPaymentDateChange(event.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               />
             </label>
             <label className="text-sm text-zinc-400">
@@ -1337,7 +1331,7 @@ function SettlementPanel({
                 step="0.01"
                 value={paymentAmount}
                 onChange={(event) => onPaymentAmountChange(event.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                 placeholder="0.00"
               />
             </label>
@@ -1346,7 +1340,7 @@ function SettlementPanel({
               <select
                 value={paymentFrom}
                 onChange={(event) => onPaymentFromChange(event.target.value as string)}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               >
                 <option value={MEMBER_A}>{MEMBER_A}</option>
                 <option value={MEMBER_B}>{MEMBER_B}</option>
@@ -1357,7 +1351,7 @@ function SettlementPanel({
               <select
                 value={paymentTo}
                 onChange={(event) => onPaymentToChange(event.target.value as string)}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               >
                 <option value={MEMBER_A}>{MEMBER_A}</option>
                 <option value={MEMBER_B}>{MEMBER_B}</option>
@@ -1370,7 +1364,7 @@ function SettlementPanel({
               type="text"
               value={paymentNote}
               onChange={(event) => onPaymentNoteChange(event.target.value)}
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               placeholder="Venmo, cash, transfer..."
             />
           </label>
@@ -1384,7 +1378,7 @@ function SettlementPanel({
               Number(paymentAmount) <= 0 ||
               paymentFrom === paymentTo
             }
-            className="mt-4 w-full rounded-lg bg-violet-600 px-4 py-3 font-medium text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+            className="mt-4 w-full rounded-lg bg-zinc-100 px-4 py-3 font-medium text-zinc-950 transition-colors hover:bg-white disabled:opacity-50"
           >
             {isSavingPayment ? "Saving payment..." : "Log payment"}
           </button>

@@ -223,7 +223,7 @@ function SpendingOverviewCard({
         </div>
         <Link
           href="/review"
-          className="text-sm text-violet-400 transition-colors hover:text-violet-300"
+          className="text-sm text-blue-400 transition-colors hover:text-blue-300"
         >
           Reports
         </Link>
@@ -239,12 +239,6 @@ function SpendingOverviewCard({
         <div className="h-80 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={trend} margin={{ top: 16, right: 20, left: 0, bottom: 8 }}>
-              <defs>
-                <linearGradient id="dashboardTotalFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" stopOpacity={0.45} />
-                  <stop offset="100%" stopColor="#8b5cf6" stopOpacity={0.03} />
-                </linearGradient>
-              </defs>
               <CartesianGrid stroke="#27272a" strokeDasharray="3 3" />
               <XAxis dataKey="label" stroke="#71717a" tickLine={false} axisLine={false} />
               <YAxis
@@ -270,12 +264,12 @@ function SpendingOverviewCard({
               <Area
                 type="monotone"
                 dataKey="total"
-                stroke="#8b5cf6"
-                fill="url(#dashboardTotalFill)"
-                strokeWidth={3}
+                stroke="#d4d4d8"
+                fillOpacity={0}
+                strokeWidth={2}
               />
-              <Area type="monotone" dataKey="memberA" name={MEMBER_A} stroke="#14b8a6" fillOpacity={0} strokeWidth={2} />
-              <Area type="monotone" dataKey="memberB" name={MEMBER_B} stroke="#ec4899" fillOpacity={0} strokeWidth={2} />
+              <Area type="monotone" dataKey="memberA" name={MEMBER_A} stroke="#3987e5" fillOpacity={0} strokeWidth={2} />
+              <Area type="monotone" dataKey="memberB" name={MEMBER_B} stroke="#d95926" fillOpacity={0} strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -341,7 +335,7 @@ function SettlementOverviewCard({
 
           <Link
             href="/review"
-            className="mt-5 inline-flex text-sm text-violet-400 transition-colors hover:text-violet-300"
+            className="mt-5 inline-flex text-sm text-blue-400 transition-colors hover:text-blue-300"
           >
             Payment log
           </Link>
@@ -377,7 +371,7 @@ function CategoryOverviewCard({
         </div>
         <Link
           href="/review"
-          className="text-sm text-violet-400 transition-colors hover:text-violet-300"
+          className="text-sm text-blue-400 transition-colors hover:text-blue-300"
         >
           Drill down
         </Link>
@@ -425,7 +419,7 @@ function CategoryOverviewCard({
                 itemStyle={{ color: "#f4f4f5" }}
                 formatter={(value) => formatMoneyPrecise(Number(value ?? 0))}
               />
-              <Bar dataKey="amount" radius={[0, 8, 8, 0]} fill="#8b5cf6" />
+              <Bar dataKey="amount" radius={[0, 4, 4, 0]} fill="#3987e5" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -455,7 +449,7 @@ function RecentExpensesCard({
         </div>
         <Link
           href="/review"
-          className="text-sm text-violet-400 transition-colors hover:text-violet-300"
+          className="text-sm text-blue-400 transition-colors hover:text-blue-300"
         >
           View table
         </Link>

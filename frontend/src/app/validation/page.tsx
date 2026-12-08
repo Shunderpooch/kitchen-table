@@ -357,7 +357,7 @@ export default function ValidationPage() {
                   <StatRow label="To approve" value={statsQuery.data?.pending ?? 0} tone="amber" />
                   <StatRow label="Approved Today" value={statsQuery.data?.validatedToday ?? 0} tone="emerald" />
                   <StatRow label="Approved Total" value={statsQuery.data?.totalValidated ?? 0} tone="zinc" />
-                  <StatRow label="Mappings Learned" value={statsQuery.data?.merchantsLearned ?? 0} tone="violet" />
+                  <StatRow label="Mappings Learned" value={statsQuery.data?.merchantsLearned ?? 0} tone="zinc" />
                 </div>
               )}
             </div>
@@ -661,7 +661,7 @@ function ValidationCard({
     <div
       className={`rounded-2xl border transition-all ${
         expanded
-          ? "border-violet-500/50 bg-zinc-900/70"
+          ? "border-blue-500/50 bg-zinc-900/70"
           : compact
             ? "border-zinc-800 bg-zinc-900/40"
             : "border-zinc-800 bg-zinc-900/50"
@@ -741,7 +741,7 @@ function ValidationCard({
                   setSelectedCategoryId(event.target.value ? Number(event.target.value) : null);
                   setSelectedSubtypeId(null);
                 }}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               >
                 <option value="">Select a category...</option>
                 {categories.map((category) => (
@@ -762,8 +762,8 @@ function ValidationCard({
                       }}
                       className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                         selectedCategoryId === suggestion.categoryId
-                          ? "border-violet-500 bg-violet-500/10 text-zinc-100"
-                          : "border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-violet-500"
+                          ? "border-blue-500 bg-zinc-800 text-zinc-100"
+                          : "border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500"
                       }`}
                     >
                       {suggestion.categoryName}
@@ -779,7 +779,7 @@ function ValidationCard({
                     setIsAddingCategory((current) => !current);
                     setCategoryError(null);
                   }}
-                  className="text-violet-400 transition-colors hover:text-violet-300"
+                  className="text-blue-400 transition-colors hover:text-blue-300"
                 >
                   {isAddingCategory ? "Cancel new category" : "+ New category"}
                 </button>
@@ -792,7 +792,7 @@ function ValidationCard({
                     value={newCategoryName}
                     onChange={(event) => setNewCategoryName(event.target.value)}
                     placeholder="Category name"
-                    className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                    className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                   />
                   <button
                     type="button"
@@ -814,7 +814,7 @@ function ValidationCard({
                         setCategoryError("Could not create category.");
                       }
                     }}
-                    className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-zinc-100 transition-colors hover:bg-violet-500/20 disabled:opacity-50"
+                    className="rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-zinc-100 transition-colors hover:bg-zinc-700 disabled:opacity-50"
                   >
                     {isCreatingCategory ? "Creating..." : "Create"}
                   </button>
@@ -829,7 +829,7 @@ function ValidationCard({
                 onChange={(event) =>
                   setSelectedSubtypeId(event.target.value ? Number(event.target.value) : null)
                 }
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               >
                 <option value="">No subtype</option>
                 {(selectedCategory?.subtypes ?? []).map((subtype: CategoryOption["subtypes"][number]) => (
@@ -847,7 +847,7 @@ function ValidationCard({
                         setIsAddingSubtype((current) => !current);
                         setSubtypeError(null);
                       }}
-                      className="text-violet-400 transition-colors hover:text-violet-300"
+                      className="text-blue-400 transition-colors hover:text-blue-300"
                     >
                       {isAddingSubtype ? "Cancel new subtype" : "+ New subtype"}
                     </button>
@@ -860,7 +860,7 @@ function ValidationCard({
                         value={newSubtypeName}
                         onChange={(event) => setNewSubtypeName(event.target.value)}
                         placeholder={`Subtype for ${selectedCategory.name}`}
-                        className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                        className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                       />
                       <button
                         type="button"
@@ -886,7 +886,7 @@ function ValidationCard({
                             setSubtypeError("Could not create subtype.");
                           }
                         }}
-                        className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-zinc-100 transition-colors hover:bg-violet-500/20 disabled:opacity-50"
+                        className="rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-zinc-100 transition-colors hover:bg-zinc-700 disabled:opacity-50"
                       >
                         {isCreatingSubtype ? "Creating..." : "Create"}
                       </button>
@@ -904,7 +904,7 @@ function ValidationCard({
                 type="text"
                 value={merchantName}
                 onChange={(event) => setMerchantName(event.target.value)}
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               />
               {merchantSuggestions.length > 0 ? (
                 <div className="mt-2 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
@@ -936,7 +936,7 @@ function ValidationCard({
                     onClick={() => setSplitMode("percentage")}
                     className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
                       splitMode === "percentage"
-                        ? "bg-violet-500/20 text-zinc-100"
+                        ? "bg-zinc-700 text-zinc-100"
                         : "bg-zinc-900 text-zinc-400 hover:text-zinc-200"
                     }`}
                   >
@@ -947,7 +947,7 @@ function ValidationCard({
                     onClick={() => setSplitMode("exact")}
                     className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
                       splitMode === "exact"
-                        ? "bg-violet-500/20 text-zinc-100"
+                        ? "bg-zinc-700 text-zinc-100"
                         : "bg-zinc-900 text-zinc-400 hover:text-zinc-200"
                     }`}
                   >
@@ -989,7 +989,7 @@ function ValidationCard({
                       onFocus={() => setEditingAllocationField("memberA")}
                       onChange={(event) => handleAllocationInputChange("memberA", event.target.value)}
                       onBlur={() => handleAllocationInputBlur("memberA", updateMemberAAllocation)}
-                      className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_160px]">
@@ -1006,7 +1006,7 @@ function ValidationCard({
                       onFocus={() => setEditingAllocationField("memberB")}
                       onChange={(event) => handleAllocationInputChange("memberB", event.target.value)}
                       onBlur={() => handleAllocationInputBlur("memberB", updateMemberBAllocation)}
-                      className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                      className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                     />
                   </div>
                   {friendShares.map((share, index) => (
@@ -1024,7 +1024,7 @@ function ValidationCard({
                             ),
                           );
                         }}
-                        className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                        className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                       >
                         {friends.map((friend) => (
                           <option key={friend.id} value={friend.id}>
@@ -1050,7 +1050,7 @@ function ValidationCard({
                             updateFriendAllocation(index, parsedValue),
                           )
                         }
-                        className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                        className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                       />
                       <button
                         type="button"
@@ -1072,7 +1072,7 @@ function ValidationCard({
                     onClick={() =>
                       setFriendShares((current) => [...current, { friendId: friends[0]?.id ?? 0, amount: 0 }])
                     }
-                    className="text-violet-400 transition-colors hover:text-violet-300 disabled:opacity-50"
+                    className="text-blue-400 transition-colors hover:text-blue-300 disabled:opacity-50"
                   >
                     + Add friend share
                   </button>
@@ -1082,7 +1082,7 @@ function ValidationCard({
                       setIsAddingFriend((current) => !current);
                       setFriendError(null);
                     }}
-                    className="text-violet-400 transition-colors hover:text-violet-300"
+                    className="text-blue-400 transition-colors hover:text-blue-300"
                   >
                     {isAddingFriend ? "Cancel new friend" : "+ Add friend"}
                   </button>
@@ -1096,7 +1096,7 @@ function ValidationCard({
                       value={newFriendName}
                       onChange={(event) => setNewFriendName(event.target.value)}
                       placeholder="Friend name"
-                      className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                      className="flex-1 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                     />
                     <button
                       type="button"
@@ -1117,7 +1117,7 @@ function ValidationCard({
                           setFriendError("Could not create friend.");
                         }
                       }}
-                      className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-zinc-100 transition-colors hover:bg-violet-500/20 disabled:opacity-50"
+                      className="rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-zinc-100 transition-colors hover:bg-zinc-700 disabled:opacity-50"
                     >
                       {isCreatingFriend ? "Creating..." : "Create"}
                     </button>
@@ -1147,7 +1147,7 @@ function ValidationCard({
                 onFocus={() => setIsTagFocused(true)}
                 onBlur={() => setIsTagFocused(false)}
                 placeholder="vacation, project, conference..."
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
               />
               {(tagSuggestions.length > 0 || debouncedTagQuery.length > 0) ? (
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -1167,7 +1167,7 @@ function ValidationCard({
                       type="button"
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => setTag(suggestion.tag)}
-                      className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs text-zinc-300 transition-colors hover:border-violet-500 hover:text-zinc-100"
+                      className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-xs text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100"
                     >
                       {suggestion.tag}
                       <span className="ml-2 text-zinc-500">{suggestion.count} nearby</span>
@@ -1183,7 +1183,7 @@ function ValidationCard({
                   type="checkbox"
                   checked={logToWork}
                   onChange={(event) => setLogToWork(event.target.checked)}
-                  className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 text-violet-600"
+                  className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 accent-blue-500"
                 />
                 Log to work
               </label>
@@ -1192,7 +1192,7 @@ function ValidationCard({
                   type="checkbox"
                   checked={rememberMapping}
                   onChange={(event) => setRememberMapping(event.target.checked)}
-                  className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 text-violet-600"
+                  className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 accent-blue-500"
                 />
                 Remember mapping for {rememberLabelSource ?? "this merchant"}
               </label>
@@ -1225,7 +1225,7 @@ function ValidationCard({
                   friendShares,
                 });
               }}
-              className="rounded-lg bg-violet-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+              className="rounded-lg bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-white disabled:opacity-50"
             >
               {isSaving ? "Saving..." : compact ? "Update approved transaction" : "Approve transaction"}
             </button>
@@ -1264,15 +1264,13 @@ function StatRow({
 }: {
   label: string;
   value: number;
-  tone: "amber" | "emerald" | "violet" | "zinc";
+  tone: "amber" | "emerald" | "zinc";
 }) {
   const toneClassName =
     tone === "amber"
       ? "text-amber-300"
       : tone === "emerald"
         ? "text-emerald-300"
-        : tone === "violet"
-          ? "text-violet-300"
           : "text-zinc-100";
 
   return (

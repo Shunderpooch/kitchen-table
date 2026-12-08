@@ -69,21 +69,21 @@ export default function ExportPage() {
               <button
                 type="button"
                 onClick={() => applyPreset("month")}
-                className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-violet-500 hover:text-zinc-100"
+                className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100"
               >
                 This month
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset("year")}
-                className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-violet-500 hover:text-zinc-100"
+                className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100"
               >
                 This year
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset("all")}
-                className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-violet-500 hover:text-zinc-100"
+                className="rounded-full border border-zinc-700 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 transition-colors hover:border-zinc-500 hover:text-zinc-100"
               >
                 All time
               </button>
@@ -98,7 +98,7 @@ export default function ExportPage() {
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -109,7 +109,7 @@ export default function ExportPage() {
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -119,7 +119,7 @@ export default function ExportPage() {
                 type="checkbox"
                 checked={includeDuplicates}
                 onChange={(e) => setIncludeDuplicates(e.target.checked)}
-                className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 text-violet-600 focus:ring-violet-500"
+                className="h-4 w-4 rounded border-zinc-700 bg-zinc-800 accent-blue-500 focus:ring-blue-500"
               />
               Include rows marked as duplicates
             </label>
@@ -134,7 +134,7 @@ export default function ExportPage() {
 
             <a
               href={downloadUrl}
-              className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-violet-600 px-4 py-3 font-medium text-white transition-colors hover:bg-violet-700"
+              className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-zinc-100 px-4 py-3 font-medium text-zinc-950 transition-colors hover:bg-white"
             >
               Download household-format CSV
             </a>

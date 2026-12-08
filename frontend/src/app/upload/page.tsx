@@ -230,7 +230,7 @@ function FileUploader({
         onDrop={handleDrop}
         className={`relative flex min-h-48 flex-col items-center justify-center rounded-lg border-2 border-dashed transition-colors ${
           isDragging
-            ? "border-violet-500 bg-violet-500/10"
+            ? "border-blue-500 bg-zinc-800"
             : "border-zinc-700 bg-zinc-800/30 hover:border-zinc-600"
         }`}
       >
@@ -245,7 +245,7 @@ function FileUploader({
           <div className="mb-2 text-4xl">[ ]</div>
           <p className="text-zinc-100">
             Drag and drop files here or{" "}
-            <span className="text-violet-400">browse</span>
+            <span className="text-blue-400">browse</span>
           </p>
           <p className="mt-1 text-sm text-zinc-500">
             CSV, Excel, and supported PDF statements
@@ -268,7 +268,7 @@ function FileUploader({
             <select
               value={selectedCard}
               onChange={(event) => setSelectedCard(event.target.value)}
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
             >
               <option value="">Auto-detect from filename</option>
               {Object.entries(groupedSources).map(([owner, ownerSources]) => (
@@ -288,7 +288,7 @@ function FileUploader({
                   setIsAddingSource((current) => !current);
                   setSourceError(null);
                 }}
-                className="text-violet-400 transition-colors hover:text-violet-300"
+                className="text-blue-400 transition-colors hover:text-blue-300"
               >
                 {isAddingSource ? "Cancel new source" : "+ Add new card or account source"}
               </button>
@@ -305,14 +305,14 @@ function FileUploader({
                     value={newSourceName}
                     onChange={(event) => setNewSourceName(event.target.value)}
                     placeholder={`${MEMBER_A} Visa`}
-                    className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                    className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                   />
                   <select
                     value={newSourceType}
                     onChange={(event) =>
                       setNewSourceType(event.target.value as "credit_card" | "bank_account")
                     }
-                    className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                    className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                   >
                     <option value="credit_card">Credit card</option>
                     <option value="bank_account">Bank account</option>
@@ -322,7 +322,7 @@ function FileUploader({
                     onChange={(event) =>
                       setNewSourceOwner(event.target.value as SourceOwner)
                     }
-                    className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+                    className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
                   >
                     {SOURCE_OWNER_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -334,7 +334,7 @@ function FileUploader({
                     type="button"
                     onClick={handleCreateSource}
                     disabled={createSourceMutation.isPending}
-                    className="rounded-lg border border-violet-500/40 bg-violet-500/10 px-4 py-2 text-sm text-zinc-100 transition-colors hover:bg-violet-500/20 disabled:opacity-40"
+                    className="rounded-lg border border-zinc-600 bg-zinc-800 px-4 py-2 text-sm text-zinc-100 transition-colors hover:bg-zinc-700 disabled:opacity-40"
                   >
                     {createSourceMutation.isPending ? "Creating..." : "Create source"}
                   </button>
@@ -349,7 +349,7 @@ function FileUploader({
             <select
               value={selectedSpender}
               onChange={(event) => setSelectedSpender(event.target.value)}
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 focus:border-blue-500 focus:outline-none"
             >
               {SPENDER_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -397,7 +397,7 @@ function FileUploader({
           <button
             onClick={handleProcess}
             disabled={isProcessing}
-            className="mt-4 w-full rounded-lg bg-violet-600 px-4 py-2 font-medium text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+            className="mt-4 w-full rounded-lg bg-zinc-100 px-4 py-2 font-medium text-zinc-950 transition-colors hover:bg-white disabled:opacity-50"
           >
             {isProcessing ? (
               <span className="flex items-center justify-center gap-2">
@@ -587,7 +587,7 @@ function ProcessingResults({ result }: { result: ProcessingResult | null }) {
       {result.success ? (
         <Link
           href="/validation"
-          className="mt-4 block w-full rounded-lg bg-violet-600 px-4 py-3 text-center font-medium text-white transition-colors hover:bg-violet-700"
+          className="mt-4 block w-full rounded-lg bg-zinc-100 px-4 py-3 text-center font-medium text-zinc-950 transition-colors hover:bg-white"
         >
           Approve {pendingCount > 0 ? `${pendingCount} expenses` : "expenses"}
         </Link>
