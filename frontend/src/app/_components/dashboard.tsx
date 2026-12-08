@@ -119,9 +119,6 @@ function DashboardHeader({
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <h1 className="text-2xl font-semibold text-zinc-100">Dashboard</h1>
-        <p className="text-zinc-400">
-          Last 12 weeks of real spending, based on expense date from the imported records.
-        </p>
       </div>
       <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300">
         {startLabel} to {endLabel}
@@ -168,7 +165,7 @@ function QuickStatsGrid({
     {
       label: "12 Week Spend",
       value: formatMoney(summary?.totalAmount ?? 0),
-      detail: `${summary?.transactionCount ?? 0} validated expenses`,
+      detail: `${summary?.transactionCount ?? 0} expenses`,
     },
     {
       label: `${MEMBER_A} Share`,
@@ -223,9 +220,6 @@ function SpendingOverviewCard({
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Spending trend</h2>
-          <p className="text-sm text-zinc-500">
-            Weekly spacing is preserved, including zero-activity weeks.
-          </p>
         </div>
         <Link
           href="/review"
@@ -316,9 +310,6 @@ function SettlementOverviewCard({
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
       <div className="mb-5">
         <h2 className="text-lg font-medium text-zinc-100">Net due</h2>
-        <p className="text-sm text-zinc-500">
-          Based on all recorded expenses and all logged payments through today.
-        </p>
       </div>
 
       {isLoading ? (
@@ -383,9 +374,6 @@ function CategoryOverviewCard({
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Top categories</h2>
-          <p className="text-sm text-zinc-500">
-            Overview only. Use Review & Reflect to segment or drill into subtypes.
-          </p>
         </div>
         <Link
           href="/review"
@@ -464,9 +452,6 @@ function RecentExpensesCard({
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Recent expenses</h2>
-          <p className="text-sm text-zinc-500">
-            Latest validated expenses inside the same 12-week overview window.
-          </p>
         </div>
         <Link
           href="/review"

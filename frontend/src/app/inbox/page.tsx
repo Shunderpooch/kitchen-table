@@ -58,9 +58,8 @@ function InboxHeader() {
       <div>
         <h1 className="text-2xl font-semibold text-zinc-100">Inbox</h1>
         <p className="text-sm text-zinc-400">
-          Scan from any computer into <code className="text-zinc-300">{data?.inbox ?? "OneDrive\\Scans\\Inbox"}</code>{" "}
-          (a subfolder named after a person, like <code>Inbox\{MEMBER_B}</code>, files them for that person). Nothing is
-          filed until you approve it here.
+          Scan into <code className="text-zinc-300">{data?.inbox ?? "OneDrive\\Scans\\Inbox"}</code>. Scans in a
+          person&apos;s subfolder, like <code>Inbox\{MEMBER_B}</code>, are filed for them.
         </p>
       </div>
       <div className="ml-auto flex items-center gap-2 text-sm">
@@ -506,7 +505,7 @@ function BatchReview({ id }: { id: string }) {
             Filed.{" "}
             {batch.data.settled
               ? "Receipts are matched to statement rows, and expenses were made for the rest: see Expenses to approve."
-              : "Matching the receipts to your expenses in the background…"}
+              : "Matching receipts to expenses…"}
           </div>
         )}
         <ol className="space-y-2">
@@ -775,7 +774,7 @@ function DocumentCard({
             </fieldset>
           </div>
           <div className="truncate text-xs text-zinc-300">
-            {target ? `→ ${target}` : <span className="text-zinc-500">changed: Check placement shows where it goes</span>}
+            {target ? `→ ${target}` : <span className="text-zinc-500">Check placement to see where this goes</span>}
             {(info?.total ?? doc.head.total) && (
               <span className="ml-2 text-zinc-500">total ${info?.total ?? doc.head.total}</span>
             )}

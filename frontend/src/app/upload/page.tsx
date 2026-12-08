@@ -44,9 +44,6 @@ export default function UploadPage() {
           <h1 className="text-2xl font-semibold text-zinc-100">
             Upload
           </h1>
-          <p className="text-zinc-400">
-            Import expense files from your credit cards and bank accounts
-          </p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">

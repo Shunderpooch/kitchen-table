@@ -244,9 +244,6 @@ export default function ReviewPage() {
             <h1 className="text-2xl font-semibold text-zinc-100">
               Reports
             </h1>
-            <p className="max-w-3xl text-zinc-400">
-              BI-style spending analysis driven by expense date, with broad trend context first and deeper category or subtype detail only when you ask for it.
-            </p>
           </div>
 
           <div className="flex flex-col gap-3 xl:items-end">
@@ -334,9 +331,6 @@ export default function ReviewPage() {
           <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-lg font-medium text-zinc-100">Category lens</h2>
-              <p className="text-sm text-zinc-500">
-                Segment the view by any categories you care about. Click one category below to drill into subtype detail.
-              </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <select
@@ -597,9 +591,6 @@ function TrendPanel({
       <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Spending over time</h2>
-          <p className="text-sm text-zinc-500">
-            Grouped by {granularity}. This always uses the expense date on each row.
-          </p>
         </div>
         <p className="text-sm text-zinc-400">
           {selectedCategories.length > 0
@@ -704,11 +695,6 @@ function BreakdownPanel({
           <h2 className="text-lg font-medium text-zinc-100">
             {isSubtypeView ? "Subtype breakdown" : "Category breakdown"}
           </h2>
-          <p className="text-sm text-zinc-500">
-            {isSubtypeView
-              ? `Focused on ${selectedCategories[0]}. Use Back to return to the higher-level category view.`
-              : "Click a category bar or row to drill into subtype detail."}
-          </p>
         </div>
         {isSubtypeView && (
           <button
@@ -943,9 +929,6 @@ function WorkTabContent({
       <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Work review</h2>
-          <p className="text-sm text-zinc-500">
-            This tab is intentionally operational: recent reimbursable expenses first, then concentration and trend views.
-          </p>
         </div>
         <a
           href={workExportHref}
@@ -986,7 +969,6 @@ function WorkTabContent({
         <TrendPanel trend={data.trend} granularity={granularity} selectedCategories={["Work only"]} />
         <SimpleRankPanel
           title="Work by merchant"
-          description="Use this to find reimbursement concentration quickly."
           rows={data.merchants.map((row) => ({ name: row.merchant, amount: row.amount, count: row.count }))}
         />
       </div>
@@ -994,12 +976,10 @@ function WorkTabContent({
       <div className="mt-8 grid gap-6 xl:grid-cols-2">
         <SimpleRankPanel
           title="Work by category"
-          description="Still grouped by your canonical category labels."
           rows={data.categories}
         />
         <SimpleRankPanel
           title="Work by tag"
-          description="Tags stay secondary here, but they are still visible for reimbursement context."
           rows={data.tags.map((row) => ({ name: row.tag, amount: row.amount, count: row.count }))}
         />
       </div>
@@ -1026,9 +1006,6 @@ function TagsTabContent({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-lg font-medium text-zinc-100">Tag lens</h2>
-            <p className="text-sm text-zinc-500">
-              Tags are useful as a lighter discovery layer. Keep them secondary to categories and use them to inspect trips, projects, conferences, or seasons.
-            </p>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">
             <select
@@ -1086,11 +1063,6 @@ function TagsTabContent({
         />
         <SimpleRankPanel
           title={selectedTag ? "Spend inside selected tag" : "Top tags"}
-          description={
-            selectedTag
-              ? "Once you choose a tag, the right side shifts to the category mix inside that tag."
-              : "This stays deliberately lighter than the category analysis in Spending."
-          }
           rows={
             selectedTag
               ? data.categories
@@ -1108,11 +1080,9 @@ function TagsTabContent({
 
 function SimpleRankPanel({
   title,
-  description,
   rows,
 }: {
   title: string;
-  description: string;
   rows: Array<{ name: string; amount: number; count: number }>;
 }) {
   const chartData = rows.slice(0, 8).map((row, index) => ({
@@ -1124,7 +1094,6 @@ function SimpleRankPanel({
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
       <div className="mb-5">
         <h2 className="text-lg font-medium text-zinc-100">{title}</h2>
-        <p className="text-sm text-zinc-500">{description}</p>
       </div>
 
       {chartData.length === 0 ? (
@@ -1220,9 +1189,6 @@ function RecentExpensesPanel({
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Recent matching expenses</h2>
-          <p className="text-sm text-zinc-500">
-            Sortable table of the latest 20 validated expenses in the current lens.
-          </p>
         </div>
       </div>
 
@@ -1317,9 +1283,6 @@ function SettlementPanel({
       <div className="mb-5 flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Settlement</h2>
-          <p className="text-sm text-zinc-500">
-            Net due is calculated from expense split vs spender, then adjusted by logged payments in the current date range.
-          </p>
           {selectedCategories.length > 0 && (
             <p className="mt-2 text-xs text-amber-400">
               Expense balance respects the current category lens. Logged payments are date-range scoped and not category-tagged.
