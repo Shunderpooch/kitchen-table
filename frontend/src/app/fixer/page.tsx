@@ -137,7 +137,7 @@ export default function FixerPage() {
       <Navigation />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-2xl font-semibold text-zinc-100">Table Fixer</h1>
+          <h1 className="text-2xl font-semibold text-zinc-100">Fix rows</h1>
           <p className="mt-2 max-w-3xl text-zinc-400">
             Repair incorrect rows in place. Expand a line item to edit it, use quick actions for one-off cleanup, or select multiple rows and delete them together.
           </p>

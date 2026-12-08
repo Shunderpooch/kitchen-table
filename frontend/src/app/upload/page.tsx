@@ -42,7 +42,7 @@ export default function UploadPage() {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-semibold text-zinc-100">
-            Upload & Process
+            Upload
           </h1>
           <p className="text-zinc-400">
             Import expense files from your credit cards and bank accounts
@@ -592,7 +592,7 @@ function ProcessingResults({ result }: { result: ProcessingResult | null }) {
           href="/validation"
           className="mt-4 block w-full rounded-lg bg-violet-600 px-4 py-3 text-center font-medium text-white transition-colors hover:bg-violet-700"
         >
-          Go to Validation Queue {pendingCount > 0 && `(${pendingCount} pending)`} {"->"}
+          Approve {pendingCount > 0 ? `${pendingCount} expenses` : "expenses"}
         </Link>
       ) : (
         <div className="mt-4 rounded-lg border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-center text-sm text-zinc-500">

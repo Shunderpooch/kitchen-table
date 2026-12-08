@@ -204,7 +204,7 @@ export default function ValidationPage() {
       <Navigation />
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-2xl font-semibold text-zinc-100">Approval Queue</h1>
+          <h1 className="text-2xl font-semibold text-zinc-100">Approve</h1>
           <p className="mt-2 max-w-3xl text-zinc-400">
             Uploaded transactions stay staged until you approve them. Reporting only uses approved rows.
           </p>
