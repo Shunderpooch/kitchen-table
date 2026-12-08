@@ -13,9 +13,6 @@ export default function ScansPage() {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-semibold text-zinc-100">Scans</h1>
-          <p className="text-zinc-400">
-            Turn a ScanSmart stack into named, filed documents in OneDrive. Nothing is filed until you approve it.
-          </p>
         </div>
         <div className="grid gap-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
           <div className="space-y-6">

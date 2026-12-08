@@ -48,9 +48,6 @@ function DocumentsContent() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-zinc-100">Documents</h1>
-          <p className="text-zinc-400">
-            Every filed receipt, manual, and car document in OneDrive, searchable by its text
-          </p>
         </div>
         {status.data?.available && (
           <div className="flex gap-4 text-sm text-zinc-400">

@@ -138,9 +138,6 @@ export default function FixerPage() {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-semibold text-zinc-100">Fix rows</h1>
-          <p className="mt-2 max-w-3xl text-zinc-400">
-            Repair incorrect rows in place. Expand a line item to edit it, use quick actions for one-off cleanup, or select multiple rows and delete them together.
-          </p>
         </div>
 
         <div className="mb-6 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5">
@@ -561,7 +558,7 @@ function ExpenseFixerRow({
                       className={inputClassName}
                     />
                   </Field>
-                  <Field label="Canonical merchant">
+                  <Field label="Merchant">
                     <div className="space-y-3">
                       <input
                         type="text"
@@ -577,7 +574,7 @@ function ExpenseFixerRow({
                         merchantSuggestionsQuery.data.length > 0 && (
                           <div className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
                             <p className="text-xs uppercase tracking-wide text-zinc-500">
-                              Similar canonical merchants
+                              Similar merchants
                             </p>
                             <div className="mt-2 flex flex-wrap gap-2">
                               {merchantSuggestionsQuery.data.map((suggestion) => (

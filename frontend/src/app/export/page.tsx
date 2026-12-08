@@ -62,9 +62,6 @@ export default function ExportPage() {
         <div className="mx-auto max-w-3xl">
           <div className="mb-8">
             <h1 className="text-2xl font-semibold text-zinc-100">Export</h1>
-            <p className="text-zinc-400">
-              Export the database in the household expenses sheet format.
-            </p>
           </div>
 
           <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">

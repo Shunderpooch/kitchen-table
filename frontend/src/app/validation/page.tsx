@@ -205,9 +205,6 @@ export default function ValidationPage() {
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-2xl font-semibold text-zinc-100">Approve</h1>
-          <p className="mt-2 max-w-3xl text-zinc-400">
-            Uploaded transactions stay staged until you approve them. Reporting only uses approved rows.
-          </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_320px]">
@@ -216,9 +213,6 @@ export default function ValidationPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-lg font-medium text-zinc-100">Awaiting Approval</h2>
-                  <p className="text-sm text-zinc-500">
-                    Every staged transaction can set category, subtype, merchant, split, tag, work logging, and friends tracking before it enters reports.
-                  </p>
                 </div>
                 <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-sm text-amber-200">
                   {pendingItems.length} shown
@@ -285,7 +279,7 @@ export default function ValidationPage() {
                 })
               ) : (
                 <div className="rounded-2xl border border-dashed border-zinc-800 p-10 text-center text-zinc-500">
-                  Nothing is staged right now.
+                  Nothing to approve.
                 </div>
               )}
             </section>
@@ -293,9 +287,6 @@ export default function ValidationPage() {
             <section className="space-y-4">
               <div>
                 <h2 className="text-lg font-medium text-zinc-100">Recently Approved</h2>
-                <p className="text-sm text-zinc-500">
-                  These cards stay compact by default so the queue does not overwhelm you, but each one can be expanded if you need to revise it.
-                </p>
               </div>
 
               {approvedItems.map((expense) => {
@@ -363,7 +354,7 @@ export default function ValidationPage() {
                 </div>
               ) : (
                 <div className="mt-4 space-y-4 text-sm">
-                  <StatRow label="Staged" value={statsQuery.data?.pending ?? 0} tone="amber" />
+                  <StatRow label="To approve" value={statsQuery.data?.pending ?? 0} tone="amber" />
                   <StatRow label="Approved Today" value={statsQuery.data?.validatedToday ?? 0} tone="emerald" />
                   <StatRow label="Approved Total" value={statsQuery.data?.totalValidated ?? 0} tone="zinc" />
                   <StatRow label="Mappings Learned" value={statsQuery.data?.merchantsLearned ?? 0} tone="violet" />
@@ -371,15 +362,6 @@ export default function ValidationPage() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
-              <h2 className="text-lg font-medium text-zinc-100">Workflow</h2>
-              <div className="mt-4 space-y-3 text-sm text-zinc-400">
-                <p>1. Upload statements into staging.</p>
-                <p>2. Approve each transaction with the right category and attributes.</p>
-                <p>3. Only approved transactions flow into dashboards, review, and export.</p>
-                <p>4. If you toggle mapping memory, future similar inputs inherit category, subtype, and canonical merchant.</p>
-              </div>
-            </div>
           </aside>
         </div>
       </main>
@@ -697,7 +679,7 @@ function ValidationCard({
                   compact ? "bg-emerald-500/10 text-emerald-300" : "bg-amber-500/10 text-amber-300"
                 }`}
               >
-                {compact ? "approved" : "staged"}
+                {compact ? "approved" : "pending"}
               </span>
             </div>
             <p className="mt-1 text-sm text-zinc-500">
@@ -917,7 +899,7 @@ function ValidationCard({
             </div>
 
             <div className="md:col-span-2">
-              <label className="mb-2 block text-sm text-zinc-400">Canonical Merchant Name</label>
+              <label className="mb-2 block text-sm text-zinc-400">Merchant name</label>
               <input
                 type="text"
                 value={merchantName}
@@ -1258,7 +1240,7 @@ function ValidationCard({
               type="button"
               onClick={() => {
                 const confirmed = window.confirm(
-                  `Delete staged expense #${expense.id}? This cannot be undone.`,
+                  `Delete expense #${expense.id}? This cannot be undone.`,
                 );
                 if (confirmed) {
                   onDelete();
