@@ -68,15 +68,14 @@ export function Dashboard() {
   const settlementData = allTimeSettlementQuery.data?.settlement;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <DashboardHeader startDate={startDate} endDate={endDate} />
       <QuickStatsGrid
         pendingCount={pendingCount}
         summary={reviewData?.summary}
-        settlement={settlementData}
       />
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
+      <div className="grid gap-12 xl:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
         <SpendingOverviewCard trend={reviewData?.trend ?? []} isLoading={reviewQuery.isLoading} />
         <SettlementOverviewCard
           settlement={settlementData}
@@ -84,7 +83,7 @@ export function Dashboard() {
         />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="grid gap-12 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <CategoryOverviewCard
           categories={reviewData?.categories ?? []}
           isLoading={reviewQuery.isLoading}
@@ -117,12 +116,10 @@ function DashboardHeader({
 
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-      <div>
-        <h1 className="text-2xl font-semibold text-zinc-100">Dashboard</h1>
-      </div>
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300">
+      <h1 className="text-2xl font-semibold text-zinc-100">Dashboard</h1>
+      <p className="text-sm text-zinc-400">
         {startLabel} to {endLabel}
-      </div>
+      </p>
     </div>
   );
 }
@@ -130,7 +127,6 @@ function DashboardHeader({
 function QuickStatsGrid({
   pendingCount,
   summary,
-  settlement,
 }: {
   pendingCount: number;
   summary?:
@@ -142,26 +138,8 @@ function QuickStatsGrid({
         avgTransaction: number;
       }
     | undefined;
-  settlement?:
-    | {
-        direction: "b_owes_a" | "a_owes_b" | "settled";
-        absoluteAmount: number;
-      }
-    | undefined;
 }) {
-  const netDueLabel =
-    settlement?.direction === "b_owes_a"
-      ? `${MEMBER_B} owes ${MEMBER_A}`
-      : settlement?.direction === "a_owes_b"
-        ? `${MEMBER_A} owes ${MEMBER_B}`
-        : "Net due";
-
-  const netDueValue =
-    settlement?.direction === "settled"
-      ? "Settled"
-      : formatMoney(settlement?.absoluteAmount ?? 0);
-
-  const stats = [
+  const stats: Array<{ label: string; value: string; detail?: string }> = [
     {
       label: "12 Week Spend",
       value: formatMoney(summary?.totalAmount ?? 0),
@@ -170,38 +148,24 @@ function QuickStatsGrid({
     {
       label: `${MEMBER_A} Share`,
       value: formatMoney(summary?.memberASpend ?? 0),
-      detail: "Expense split allocation",
     },
     {
       label: `${MEMBER_B} Share`,
       value: formatMoney(summary?.memberBSpend ?? 0),
-      detail: "Expense split allocation",
     },
     {
-      label: netDueLabel,
-      value: netDueValue,
-      detail:
-        settlement?.direction === "settled"
-          ? "No all-time outstanding balance"
-          : "All-time after logged payments",
-    },
-    {
-      label: "Pending Validation",
+      label: "To approve",
       value: pendingCount.toString(),
-      detail: "Items still needing review",
     },
   ];
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+    <div className="grid gap-6 border-y border-zinc-800 py-6 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map((stat) => (
-        <div
-          key={stat.label}
-          className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5"
-        >
+        <div key={stat.label} className="min-w-0">
           <p className="text-sm text-zinc-400">{stat.label}</p>
           <p className="mt-2 text-3xl font-semibold text-zinc-100">{stat.value}</p>
-          <p className="mt-2 text-sm text-zinc-500">{stat.detail}</p>
+          {stat.detail && <p className="mt-1 text-sm text-zinc-500">{stat.detail}</p>}
         </div>
       ))}
     </div>
@@ -216,7 +180,7 @@ function SpendingOverviewCard({
   isLoading: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+    <section>
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Spending trend</h2>
@@ -230,13 +194,13 @@ function SpendingOverviewCard({
       </div>
 
       {isLoading ? (
-        <div className="h-80 animate-pulse rounded-xl bg-zinc-950/70" />
+        <div className="h-80 animate-pulse rounded bg-zinc-900" />
       ) : trend.length === 0 ? (
-        <div className="flex h-80 items-center justify-center rounded-xl border border-dashed border-zinc-800 text-zinc-500">
+        <div className="flex h-80 items-center justify-center text-zinc-500">
           No spending data in the last 12 weeks.
         </div>
       ) : (
-        <div className="h-80 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
+        <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={trend} margin={{ top: 16, right: 20, left: 0, bottom: 8 }}>
               <CartesianGrid stroke="#27272a" strokeDasharray="3 3" />
@@ -274,7 +238,7 @@ function SpendingOverviewCard({
           </ResponsiveContainer>
         </div>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -301,24 +265,21 @@ function SettlementOverviewCard({
         : `${MEMBER_A} and ${MEMBER_B} are settled`;
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+    <section>
       <div className="mb-5">
         <h2 className="text-lg font-medium text-zinc-100">Net due</h2>
       </div>
 
       {isLoading ? (
         <div className="space-y-3">
-          <div className="h-16 animate-pulse rounded-xl bg-zinc-950/70" />
-          <div className="h-24 animate-pulse rounded-xl bg-zinc-950/70" />
+          <div className="h-16 animate-pulse rounded bg-zinc-900" />
+          <div className="h-24 animate-pulse rounded bg-zinc-900" />
         </div>
       ) : (
         <>
-          <div className="rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-4">
-            <p className="text-xs uppercase tracking-wide text-zinc-500">Current balance</p>
-            <p className="mt-2 text-2xl font-semibold text-zinc-100">{headline}</p>
-          </div>
+          <p className="text-2xl font-semibold text-zinc-100">{headline}</p>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
             <MetricTile
               label="From expenses"
               value={formatMoneyPrecise(settlement?.expenseBalance ?? 0)}
@@ -341,13 +302,13 @@ function SettlementOverviewCard({
           </Link>
         </>
       )}
-    </div>
+    </section>
   );
 }
 
 function MetricTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-zinc-950/70 p-4">
+    <div>
       <p className="text-sm text-zinc-500">{label}</p>
       <p className="mt-1 text-lg font-semibold text-zinc-100">{value}</p>
     </div>
@@ -364,7 +325,7 @@ function CategoryOverviewCard({
   const chartData = categories.slice(0, 6);
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+    <section>
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Top categories</h2>
@@ -378,13 +339,13 @@ function CategoryOverviewCard({
       </div>
 
       {isLoading ? (
-        <div className="h-80 animate-pulse rounded-xl bg-zinc-950/70" />
+        <div className="h-80 animate-pulse rounded bg-zinc-900" />
       ) : chartData.length === 0 ? (
-        <div className="flex h-80 items-center justify-center rounded-xl border border-dashed border-zinc-800 text-zinc-500">
+        <div className="flex h-80 items-center justify-center text-zinc-500">
           No category data in this range.
         </div>
       ) : (
-        <div className="h-80 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3">
+        <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}
@@ -424,7 +385,7 @@ function CategoryOverviewCard({
           </ResponsiveContainer>
         </div>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -442,7 +403,7 @@ function RecentExpensesCard({
   isLoading: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
+    <section>
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-medium text-zinc-100">Recent expenses</h2>
@@ -458,26 +419,26 @@ function RecentExpensesCard({
       {isLoading ? (
         <div className="space-y-3">
           {[1, 2, 3, 4, 5].map((row) => (
-            <div key={row} className="h-16 animate-pulse rounded-xl bg-zinc-950/70" />
+            <div key={row} className="h-16 animate-pulse rounded bg-zinc-900" />
           ))}
         </div>
       ) : expenses.length === 0 ? (
-        <div className="flex h-80 items-center justify-center rounded-xl border border-dashed border-zinc-800 text-zinc-500">
+        <div className="flex h-80 items-center justify-center text-zinc-500">
           No recent expenses in this range.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="divide-y divide-zinc-800">
           {expenses.slice(0, 6).map((expense) => (
             <div
               key={expense.id}
-              className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3"
+              className="flex items-center justify-between py-3"
             >
               <div className="min-w-0">
                 <p className="truncate font-medium text-zinc-100">
                   {expense.merchant?.trim() || "Unknown merchant"}
                 </p>
                 <p className="text-sm text-zinc-500">
-                  {new Date(`${expense.date}T00:00:00`).toLocaleDateString()} |{" "}
+                  {new Date(`${expense.date}T00:00:00`).toLocaleDateString()} ·{" "}
                   {expense.type?.trim() || "Uncategorized"}
                 </p>
               </div>
@@ -488,6 +449,6 @@ function RecentExpensesCard({
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }
